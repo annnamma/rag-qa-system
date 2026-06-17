@@ -27,8 +27,11 @@ def log_query(query, answer, latency):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
-    answer_found = 0 if "not found" in answer.lower() else 1
-
+    answer_found = 0 if (
+    "not found" in answer.lower()
+    or "unable to answer" in answer.lower()
+    or "does not contain information" in answer.lower()
+)      else 1
     cursor.execute("""
         INSERT INTO query_logs
         (query, answer, latency, answer_found, timestamp)
